@@ -6,6 +6,7 @@ import { UploadSection } from "@/components/UploadSection";
 import { ProgressOverlay } from "@/components/ProgressOverlay";
 import { ResultScreen } from "@/components/ResultScreen";
 import { Footer } from "@/components/Footer";
+import Script from "next/script";
 
 type AppStage = "landing" | "upload" | "processing" | "result";
 
@@ -112,16 +113,38 @@ export default function Home() {
         <Hero onGetStarted={scrollToUpload} />
 
         <div ref={uploadRef}>
-          {stage !== "landing" && stage !== "processing" && (
-            <UploadSection
-              videoFile={videoFile}
-              imageFile={imageFile}
-              videoPreview={videoPreview}
-              imagePreview={imagePreview}
-              onVideoChange={handleVideoChange}
-              onImageChange={handleImageChange}
-              onSwap={handleStartProcessing}
-            />
+         {stage !== "landing" && stage !== "processing" && (
+  <>
+    <UploadSection
+      videoFile={videoFile}
+      imageFile={imageFile}
+      videoPreview={videoPreview}
+      imagePreview={imagePreview}
+      onVideoChange={handleVideoChange}
+      onImageChange={handleImageChange}
+      onSwap={handleStartProcessing}
+    />
+
+    {/* 🔥 Banner Ad */}
+    <div style={{ marginTop: "20px", textAlign: "center" }}>
+      <Script id="adsterra-config" strategy="afterInteractive">
+        {`
+          var atOptions = {
+            key: '71b10e454ea4b8681fa4a06e5639ae61',
+            format: 'iframe',
+            height: 300,
+            width: 160,
+            params: {}
+          };
+        `}
+      </Script>
+
+      <Script
+        src="https://www.highperformanceformat.com/71b10e454ea4b8681fa4a06e5639ae61/invoke.js"
+        strategy="afterInteractive"
+      />
+    </div>
+  </>
           )}
         </div>
 
@@ -133,6 +156,27 @@ export default function Home() {
             onTryAgain={handleTryAgain}
           />
         )}
+
+        {stage === "result" && (
+  <div style={{ marginTop: "20px", textAlign: "center" }}>
+    <Script id="adsterra-result" strategy="afterInteractive">
+      {`
+        var atOptions = {
+          key: '71b10e454ea4b8681fa4a06e5639ae61',
+          format: 'iframe',
+          height: 300,
+          width: 160,
+          params: {}
+        };
+      `}
+    </Script>
+
+    <Script
+      src="https://www.highperformanceformat.com/71b10e454ea4b8681fa4a06e5639ae61/invoke.js"
+      strategy="afterInteractive"
+    />
+  </div>
+)}
 
         {/* How it works section - shown on landing */}
         {stage === "landing" && (
